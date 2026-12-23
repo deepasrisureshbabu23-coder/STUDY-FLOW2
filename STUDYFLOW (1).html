@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STUDYFLOW</title>
+<meta name="claude:search" content="STUDYFLOW is a study productivity dashboard with a task planner, calendar, Pomodoro timer, analytics charts, notes, goals and exam countdowns, in purple glass cards with light and dark modes.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#ede9fe}
+.app{background:linear-gradient(135deg,#ede9fe,#fff,#dbeafe);color:#2e1065;min-height:100vh}
+.dk{background:linear-gradient(135deg,#140a2e,#1e1247,#0c1a3d);color:#ede9fe}
+.glass{background:#ffffffb3;backdrop-filter:blur(14px);border:1px solid #a78bfa44;border-radius:20px;padding:18px;box-shadow:0 8px 30px #4c1d9518;transition:transform .2s}
+.glass:hover{transform:translateY(-2px)}.dk .glass{background:#ffffff0f}
+input,select,textarea{background:transparent;border:1px solid #a78bfa77;border-radius:10px;padding:8px;min-width:0;width:100%}
+.dk option{background:#1e1247}
+.btn{background:linear-gradient(90deg,#6d28d9,#4f6ef7);color:#fff;border-radius:10px;padding:8px 14px;font-weight:600}
+.page{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.pop{animation:pop .6s}@keyframes pop{50%{transform:scale(1.4)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h1,h2,.text-2xl{font-family:Poppins,Inter,sans-serif}
+.app{background:radial-gradient(at 10% 0,#c4b5fd 0,transparent 45%),radial-gradient(at 100% 20%,#bfdbfe 0,transparent 40%),radial-gradient(at 60% 100%,#f5d0fe 0,transparent 45%),#f7f5ff;background-attachment:fixed}
+.app.dk{background:radial-gradient(at 10% 0,#4c1d95 0,transparent 45%),radial-gradient(at 100% 20%,#1e3a8a 0,transparent 40%),radial-gradient(at 60% 100%,#581c87 0,transparent 45%),#0f0a24;background-attachment:fixed}
+aside{background:linear-gradient(180deg,#3b0f8c,#6d28d9,#4f6ef7);color:#fff;border-radius:0 28px 28px 0}
+aside .btn{background:#fff;color:#4c1d95}aside nav button{transition:transform .2s,background .2s}aside nav button:not(.btn):hover{background:#ffffff26;transform:translateX(6px)}
+main>header{background:linear-gradient(120deg,#5b21b6,#7c3aed,#3b82f6);color:#fff;border-radius:24px;padding:20px;box-shadow:0 14px 34px #5b21b650}
+main>header input{background:#ffffff26;border-color:#ffffff55;color:#fff}main>header input::placeholder{color:#ffffffcc}
+.glass{box-shadow:0 12px 34px #6d28d922;transition:transform .25s,box-shadow .25s}
+.glass:hover{transform:translateY(-4px);box-shadow:0 20px 44px #6d28d940}
+.grid>.glass{border-top:4px solid #8b5cf6}.grid>.glass:nth-child(2n){border-top-color:#3b82f6}.grid>.glass:nth-child(3n){border-top-color:#d946ef}
+.glass p.text-2xl{background:linear-gradient(90deg,#7c3aed,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:2rem}
+.page>*{animation:in .5s ease backwards}.page>:nth-child(2){animation-delay:.08s}.page>:nth-child(3){animation-delay:.16s}
+.btn{box-shadow:0 6px 16px #6d28d955;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+.app.dk{background:radial-gradient(at 10% 0,#4c1d95 0,transparent 40%),radial-gradient(at 100% 100%,#6b21a8 0,transparent 40%),#050208;background-attachment:fixed}
+.dk aside{background:linear-gradient(180deg,#000,#2e1065)}.dk main>header{background:linear-gradient(120deg,#0a0311,#4c1d95,#9333ea)}
+.dk .glass{background:#150a24cc;border-color:#a855f766}.dk .glass:hover{box-shadow:0 0 30px #a855f777}
+.btn:hover{box-shadow:0 0 22px #c084fc}
+.qrow{border:1px solid #a855f755;transition:.25s}.qrow:hover{transform:translateX(6px);box-shadow:0 0 18px #a855f788}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#d8b4fe 1.5px,transparent 2px),radial-gradient(#a855f7 1px,transparent 2px);background-size:170px 190px,110px 130px;opacity:.35;animation:drift 30s linear infinite}
+@keyframes drift{to{background-position:170px -190px,-110px -130px}}
+.spark{position:fixed;bottom:0;width:10px;height:10px;border-radius:50%;background:#d8b4fe;box-shadow:0 0 14px 4px #a855f7;pointer-events:none;z-index:30;animation:rise 1.4s ease-out forwards}
+@keyframes rise{to{transform:translateY(-90vh) scale(.2);opacity:0}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const {useState,useEffect}=React,h=React.createElement;
+const iso=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
+const uid=()=>Date.now()+''+Math.random();
+const Icon=({n})=>h('span',{ref:e=>{if(e){const s=lucide.createElement(lucide.icons[n]);s.setAttribute('width',18);s.setAttribute('height',18);e.replaceChildren(s)}},className:'inline-flex shrink-0'});
+const seed={name:'Student',dark:false,notify:true,focus:25,logs:[],tasks:[{id:'1',subject:'Maths',topic:'Sample: integration practice',date:iso(),time:'17:00',mins:60,priority:'High'}],notes:[],goals:[{id:'g',title:'Sample: daily focus',period:'Daily',hours:2}],exams:[{id:'e',subject:'Maths (sample)',date:iso(14),topics:'Limits, Integration, Matrices',done:[]}]};
+let init=seed;try{init={...seed,...JSON.parse(localStorage.getItem('studyflow'))}}catch(e){}
+if(!init.qdone)init={...init,dark:true,qdone:[],qown:[]};
+const F={
+tasks:[['subject','Subject'],['topic','Topic'],['date','Date','date'],['time','Time','time'],['mins','Minutes','number'],['priority','Priority',['High','Medium','Low']]],
+notes:[['title','Title'],['subject','Subject'],['tags','Tags'],['important','Label',['Normal','Important']],['body','Note','area']],
+goals:[['title','Goal'],['period','Period',['Daily','Weekly']],['hours','Target hours','number']],
+exams:[['subject','Exam subject'],['date','Exam date','date'],['topics','Syllabus topics, comma separated']]};
+const Card=({title,children,className=''})=>h('section',{className:'glass '+className},title&&h('h2',{className:'font-bold mb-3'},title),children);
+const Bar=({v})=>h('div',{className:'h-2 rounded-full bg-violet-500/20 overflow-hidden my-1'},h('div',{className:'h-full bg-gradient-to-r from-violet-600 to-blue-400 transition-all duration-700',style:{width:Math.min(100,v)+'%'}}));
+const Empty=()=>h('div',{className:'text-center py-6 opacity-60'},h(Icon,{n:'Inbox'}),h('p',null,'Nothing here yet. Add your first one.'));
+const Chart=({data})=>{const max=Math.max(1,...data.map(d=>d[1]));return data.length?h('div',{className:'flex items-end gap-2 h-40'},data.map(([l,v])=>h('div',{key:l,title:`${l}: ${(v/60).toFixed(1)} h`,className:'flex-1 h-full flex flex-col justify-end items-center text-xs min-w-0'},h('span',null,(v/60).toFixed(1)),h('div',{className:'w-full rounded-t-lg bg-gradient-to-t from-violet-700 to-blue-300 hover:opacity-70 transition-all duration-700',style:{height:v/max*75+'%',minHeight:3}}),h('span',{className:'truncate w-full text-center'},l)))):h(Empty)};
+function Editor({kind,edit,onSave,onCancel}){
+ const blank=()=>Object.fromEntries(F[kind].map(([k,,t])=>[k,Array.isArray(t)?t[0]:t==='date'?iso():'']));
+ const [v,set]=useState(edit||blank());
+ useEffect(()=>set(edit||blank()),[edit,kind]);
+ return h('form',{className:'grid sm:grid-cols-3 gap-2',onSubmit:e=>{e.preventDefault();onSave(v);set(blank())}},
+ F[kind].map(([k,label,t])=>h('label',{key:k,className:'text-xs'+(t==='area'?' sm:col-span-3':'')},label,h(Array.isArray(t)?'select':t==='area'?'textarea':'input',{value:v[k]||'',type:Array.isArray(t)||t==='area'?undefined:t||'text',min:t==='number'?1:undefined,required:k!=='tags'&&k!=='time',onChange:e=>set({...v,[k]:e.target.value})},Array.isArray(t)?t.map(o=>h('option',{key:o},o)):undefined))),
+ h('button',{className:'btn self-end'},edit?'Save changes':'Add'),edit&&h('button',{type:'button',onClick:onCancel},'Cancel'));
+}
+const NAV=[['Dashboard','LayoutDashboard'],['Planner','CalendarDays'],['Timer','Timer'],['Progress','BarChart3'],['Notes','NotebookPen'],['Goals','Target'],['Exams','GraduationCap'],['Questions','ListChecks'],['Garden','Flower2'],['AI Assistant','Bot'],['Profile','User']];
+const MODES={Focus:null,'Short break':5,'Long break':15};
+const QB={
+'C++':['What is OOP? List its features.|Differentiate C and C++.|Explain tokens and data types.','Define class and object with an example.|Explain inline functions.|What is a friend function?','Explain constructors and their types.|What is a destructor?|Overload the unary minus operator.','Explain the types of inheritance.|What is a virtual base class?|Explain virtual functions.','Explain file stream classes.|Write a program using a function template.|Explain exception handling.'],
+'Maths':['Define symmetric and skew-symmetric matrices.|Find the inverse of a 2×2 matrix of your choice.|State the Cayley-Hamilton theorem.','Define the roots of a polynomial equation.|Form an equation with roots 2 and 3.|Explain the relation between roots and coefficients.','Differentiate x³ sin x.|State the product and quotient rules.|Find the maxima of 4x − x².','Integrate x eˣ.|Explain integration by parts.|Evaluate the integral of 2x from 0 to 3.','Find the order and degree of a differential equation.|Solve dy/dx = 2x.|Explain variables separable.'],
+'Office Automation':['What is a word processor?|Explain mail merge.|List text formatting options.','What is a spreadsheet?|Explain cell references.|Use SUM and AVERAGE with examples.','Explain chart types.|What is sorting and filtering?|What is conditional formatting?','What is a presentation?|Explain slide transitions.|What is a slide master?','What is a database?|Define primary key.|Explain queries and reports.']};
+function burst(){for(let i=0;i<24;i++){const e=document.createElement('i');e.className='spark';e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.4+'s';document.body.append(e);setTimeout(()=>e.remove(),2000)}}
+function QBank({S,up,q,setToast}){
+ const [sub,setSub]=useState('C++'),[unit,setUnit]=useState(1),[text,setText]=useState('');
+ const done=S.qdone||[],own=S.qown||[];
+ const of=u=>[...(QB[sub]?QB[sub][u-1].split('|').map((t,i)=>({id:sub+u+'-'+i,t})):[]),...own.filter(o=>o.sub===sub&&o.unit===u)];
+ const all=[1,2,3,4,5].flatMap(of),n=all.filter(x=>done.includes(x.id)).length,p=all.length?Math.round(n/all.length*100):0;
+ const flip=id=>{const has=done.includes(id);up({qdone:has?done.filter(x=>x!==id):[...done,id]});if(!has){burst();setToast('Question completed! ✨')}};
+ const shown=of(unit).filter(x=>x.t.toLowerCase().includes(q.toLowerCase()));
+ return h(Card,{title:'Unit-wise question bank'},
+  h('div',{className:'flex flex-wrap gap-2 mb-3'},['C++','Maths','Office Automation','Language','English','Basic Maths'].map(s=>h('button',{key:s,className:s===sub?'btn':'px-3',onClick:()=>{setSub(s);setUnit(1)}},s))),
+  h('p',{className:'text-sm'},`${n} of ${all.length} completed (${p}%)`),h(Bar,{v:p}),
+  h('div',{className:'flex flex-wrap gap-2 my-3'},[1,2,3,4,5].map(u=>h('button',{key:u,className:u===unit?'btn':'px-3',onClick:()=>setUnit(u)},'Unit '+u+(of(u).length&&of(u).every(x=>done.includes(x.id))?' ✅':'')))),
+  shown.length?shown.map(x=>h('label',{key:x.id,className:'qrow flex gap-3 items-start p-3 rounded-xl mb-2 cursor-pointer'},h('input',{type:'checkbox',style:{width:20},checked:done.includes(x.id),onChange:()=>flip(x.id)}),h('span',{className:done.includes(x.id)?'line-through opacity-50':''},x.t))):h(Empty),
+  h('form',{className:'flex gap-2 mt-3',onSubmit:e=>{e.preventDefault();up({qown:[...own,{id:uid(),sub,unit,t:text}]});setText('');setToast('Question added')}},h('input',{value:text,required:true,placeholder:'Add your own question to this unit',onChange:e=>setText(e.target.value)}),h('button',{className:'btn'},'Add')));
+}
+function Landing({S,up}){
+ const go=e=>{e.preventDefault();const d=new FormData(e.target);up({in:true,name:d.get('name'),course:d.get('course')})};
+ return h('div',{className:'app dk p-6 text-center'},h('div',{className:'max-w-3xl mx-auto page space-y-6 py-8'},h('h1',{className:'text-5xl font-extrabold'},'STUDYFLOW'),h('p',null,'Plan smart, focus deeply and grow your study garden.'),
+ h('div',{className:'grid sm:grid-cols-3 gap-4'},['🗓️ Smart study plan','🍅 Focus mode','🤖 AI assistant','📝 Quizzes','🏅 XP and badges','🌸 Progress garden'].map(t=>h('div',{key:t,className:'glass'},t))),
+ h('form',{className:'glass grid gap-3 max-w-sm mx-auto',onSubmit:go},h('b',null,S.course?'Welcome back, log in':'Create your student profile'),h('input',{name:'name',required:true,placeholder:'Your name',defaultValue:S.course?S.name:''}),h('input',{name:'course',required:true,placeholder:'Course, e.g. BCA',defaultValue:S.course||''}),h('button',{className:'btn'},'Get started'),h('small',null,'Your profile stays in this browser. No password needed.'))));
+}
+function Smart({S,setS,setToast}){
+ const make=e=>{e.preventDefault();const d=new FormData(e.target),subs=d.get('subs').split(',').map(x=>x.trim()).filter(Boolean),hours=+d.get('hours'),start=+d.get('start').split(':')[0];
+  const w=subs.map(n=>{const x=S.exams.find(x=>x.subject.toLowerCase().startsWith(n.toLowerCase())&&x.date>=iso());return x?1+14/Math.max(2,(new Date(x.date)-new Date(iso()))/864e5):1}),used=subs.map(()=>0),out=[];
+  for(let day=0;day<7;day++)for(let k=0;k<hours;k++){let b=0;w.forEach((v,i)=>{if(v/(used[i]+1)>w[b]/(used[b]+1))b=i});used[b]++;out.push({id:uid(),auto:true,subject:subs[b],topic:subs[b]+' study session',date:iso(day),time:String((start+k)%24).padStart(2,'0')+':00',mins:50,priority:w[b]>2?'High':'Medium'})}
+  setS(s=>({...s,tasks:[...s.tasks.filter(t=>!t.auto||t.done),...out]}));setToast('7-day plan created')};
+ return h(Card,{title:'Smart study plan (next 7 days)'},h('form',{className:'grid sm:grid-cols-4 gap-2',onSubmit:make},h('input',{name:'subs',required:true,'aria-label':'Subjects',defaultValue:'C++, Maths, Language, English, Office Automation, Basic Maths'}),h('input',{name:'hours',type:'number',min:1,max:6,defaultValue:3,'aria-label':'Hours a day'}),h('input',{name:'start',type:'time',defaultValue:'17:00','aria-label':'Start time'}),h('button',{className:'btn'},'Make plan')),h('small',null,'Subjects with nearer exams get more sessions. Add exam dates first.'));
+}
+function Garden({S,xp,streak}){
+ const done=S.tasks.filter(t=>t.done),week=done.filter(t=>t.doneOn>iso(-7)).length,focus=S.logs.filter(l=>l.date>iso(-7)).length;
+ const blooms=[...new Set(S.tasks.map(t=>t.date))].filter(d=>S.tasks.filter(t=>t.date===d).every(t=>t.done)).length,ups=(week>=10?1:0)+(focus>=5?1:0);
+ return h(React.Fragment,null,h(Card,{title:`Level ${Math.floor(xp/200)+1} · ${xp} XP · ${streak} day streak`},h(Bar,{v:xp%200/2}),h('small',null,200-xp%200+' XP to the next level')),
+  h(Card,{title:'Progress garden',className:'text-center'},h('div',{className:'text-4xl leading-relaxed'},'🌱'.repeat(Math.min(done.length,30))||'🟫',h('div',null,'🌸'.repeat(Math.min(blooms,20))),h('div',null,['','🌳🦋','🌳🦋⛲🌈'][ups])),h('small',null,'Task done: a plant. All tasks for a day done: a flower. Weekly challenge done: garden upgrade.')),
+  h(Card,{title:'Weekly challenges'},[['Complete 10 tasks',week,10],['Finish 5 focus sessions',focus,5]].map(([l,v,m])=>h('div',{key:l},h('p',null,`${l}: ${Math.min(v,m)}/${m}`),h(Bar,{v:v/m*100})))),
+  h(Card,{title:'Badges'},h('div',{className:'grid grid-cols-3 gap-2 text-center text-sm'},[['🌱 First task',done.length],['🔥 3 day streak',streak>=3],['👑 7 day streak',streak>=7],['🎯 10 tasks',done.length>=10],['🍅 5 focus sessions',S.logs.length>=5],['🚀 Level 5',xp>=800]].map(([n,on])=>h('div',{key:n,className:'qrow rounded-xl p-2 '+(on?'':'opacity-30')},n)))));
+}
+function AI({S,up}){
+ const [ai,setAi]=useState(undefined),[topic,setTopic]=useState(''),[out,setOut]=useState(''),[quiz,setQuiz]=useState([]),[pick,setPick]=useState({}),[busy,setBusy]=useState(false);
+ useEffect(()=>{(async()=>{try{const fn=await window.claude?.use('sample')||null;setAi(()=>fn)}catch(e){setAi(null)}})()},[]);
+ const run=async kind=>{setBusy(true);setOut('Thinking…');setQuiz([]);setPick({});
+  const info=`Student course: ${S.course}. Unfinished tasks: ${S.tasks.filter(t=>!t.done).slice(0,12).map(t=>t.topic).join('; ')}. Unfinished syllabus: ${S.exams.map(x=>x.subject+': '+x.topics.split(',').filter(t=>!(x.done||[]).includes(t.trim())).join(',')).join('; ')}. Recent quiz scores: ${JSON.stringify((S.scores||[]).slice(-5))}.`;
+  try{if(kind==='Quiz'){const r=await ai.json(`Write 5 multiple choice questions on "${topic}" for a ${S.course} student. Reply only with a JSON array of {"q":string,"options":[4 strings],"answer":index 0-3,"why":short explanation}.`);setQuiz(r.filter(x=>x&&Array.isArray(x.options)));setOut('')}
+   else{const ask={Explain:`Explain "${topic}" in simple words with one example.`,'Study plan':'Suggest a subject-wise study plan.','Difficult topics':'Identify the topics I likely find difficult and say why.',Revision:'Give revision suggestions.'}[kind];const r=await ai(`${ask} Keep it short, plain text. ${info}`);setOut(r.text)}
+  }catch(e){setOut('The AI could not answer just now. Please try again.')}setBusy(false)};
+ const answer=(i,j)=>{if(i in pick)return;const p={...pick,[i]:j};setPick(p);if(Object.keys(p).length===quiz.length)up({scores:[...(S.scores||[]),{topic,score:quiz.filter((x,k)=>p[k]===x.answer).length+'/'+quiz.length}]})};
+ return h(Card,{title:'AI study assistant and quiz generator'},ai===null?h('p',null,'AI is not available in this view. Open the page on claude.ai while signed in.'):h(React.Fragment,null,
+  h('input',{value:topic,placeholder:'Topic, e.g. constructors in C++',onChange:e=>setTopic(e.target.value)}),h('div',{className:'flex flex-wrap gap-2 my-3'},['Explain','Quiz','Study plan','Difficult topics','Revision'].map(k=>h('button',{key:k,className:'btn',disabled:!ai||busy||(!topic&&(k==='Explain'||k==='Quiz')),onClick:()=>run(k)},k))),
+  h('p',{className:'whitespace-pre-wrap'},out),quiz.map((x,i)=>h('div',{key:i,className:'my-3'},h('b',null,x.q),x.options.map((o,j)=>h('button',{key:j,className:'qrow block w-full text-left rounded-xl p-2 my-1 '+(i in pick?(j===x.answer?'bg-emerald-500/40':pick[i]===j?'bg-rose-500/40':''):''),onClick:()=>answer(i,j)},o)),i in pick&&h('p',{className:'text-sm'},x.why))),
+  quiz.length>0&&Object.keys(pick).length===quiz.length&&h('b',null,'Score: '+quiz.filter((x,k)=>pick[k]===x.answer).length+'/'+quiz.length)));
+}
+function App(){
+ const [S,setS]=useState(init),[page,setPage]=useState('Dashboard'),[q,setQ]=useState(''),[edit,setEdit]=useState(null),[toast,setToast]=useState(''),[view,setView]=useState('Daily'),[sel,setSel]=useState(iso());
+ const [mode,setMode]=useState('Focus'),[end,setEnd]=useState(0),[left,setLeft]=useState(init.focus*60),[sub,setSub]=useState('General');
+ const up=p=>setS(s=>({...s,...p}));
+ useEffect(()=>{try{localStorage.setItem('studyflow',JSON.stringify(S))}catch(e){}},[S]);
+ useEffect(()=>{if(toast){const t=setTimeout(()=>setToast(''),3000);return()=>clearTimeout(t)}},[toast]);
+ const total=(MODES[mode]||+S.focus||25)*60;
+ const pick=m=>{setMode(m);setEnd(0);setLeft((MODES[m]||+S.focus||25)*60)};
+ useEffect(()=>{if(!end)return;const t=setInterval(()=>{const r=Math.max(0,Math.round((end-Date.now())/1000));setLeft(r);if(!r){setEnd(0);setLeft(total);if(mode==='Focus')setS(s=>({...s,logs:[...s.logs,{date:iso(),subject:sub,mins:total/60}]}));if(mode==='Focus'){setMode('Short break');setLeft(300);setToast('Focus done! Take a 5 minute break.')}else{setMode('Focus');setLeft((+S.focus||25)*60);setToast('Break over. Back to focus!')}}},500);return()=>clearInterval(t)},[end]);
+ useEffect(()=>{if(!S.notify)return;const t=setInterval(()=>{const now=new Date().toTimeString().slice(0,5),d=S.tasks.find(x=>!x.done&&x.date===iso()&&x.time===now);if(d)setToast('Time to study: '+d.topic)},20000);return()=>clearInterval(t)},[S]);
+ const entries=[...S.logs,...S.tasks.filter(t=>t.done).map(t=>({date:t.doneOn,subject:t.subject,mins:+t.mins}))];
+ const sum=a=>a.reduce((n,e)=>n+e.mins,0),hrs=m=>(m/60).toFixed(1)+' h';
+ const since=n=>entries.filter(e=>e.date>iso(-n)&&e.date<=iso());
+ const days=n=>Array.from({length:n},(_,i)=>iso(i-n+1));
+ const chart=n=>days(n).map(d=>[n>7?d.slice(8):new Date(d+'T00:00').toLocaleDateString('en',{weekday:'short'}),sum(entries.filter(e=>e.date===d))]);
+ let streak=0;for(let i=entries.some(e=>e.date===iso())?0:-1;entries.some(e=>e.date===iso(i));i--)streak++;
+ const todays=S.tasks.filter(t=>t.date===iso()),pct=a=>a.length?Math.round(a.filter(t=>t.done).length/a.length*100):0;
+ const match=x=>JSON.stringify(x).toLowerCase().includes(q.toLowerCase());
+ const save=kind=>v=>{up({[kind]:edit?S[kind].map(x=>x.id===v.id?v:x):[...S[kind],{...v,id:uid()}]});setEdit(null);setToast('Saved')};
+ const change=(kind,id,p)=>setS(s=>({...s,[kind]:s[kind].map(x=>x.id===id?{...x,...p}:x)}));
+ const acts=(kind,x)=>h('div',{className:'flex gap-3 shrink-0'},h('button',{'aria-label':'Edit',onClick:()=>{setEdit(x);scrollTo(0,0)}},h(Icon,{n:'Pencil'})),h('button',{'aria-label':'Delete',onClick:()=>{up({[kind]:S[kind].filter(y=>y.id!==x.id)});if(edit?.id===x.id)setEdit(null);setToast('Deleted')}},h(Icon,{n:'Trash2'})));
+ const task=t=>h('li',{key:t.id,className:'flex items-center gap-3 py-2 border-b border-violet-400/20'},h('input',{type:'checkbox',style:{width:18},checked:!!t.done,'aria-label':'Complete '+t.topic,onChange:e=>{change('tasks',t.id,{done:e.target.checked,doneOn:iso()});if(e.target.checked)setToast('Task complete 🎉')}}),h('div',{className:'flex-1 min-w-0 '+(t.done?'line-through opacity-50':'')},h('b',null,t.topic),h('p',{className:'text-xs opacity-70'},`${t.subject} · ${t.date} ${t.time} · ${t.mins} min`)),h('span',{className:'text-xs font-semibold '+{High:'text-rose-500',Medium:'text-amber-500',Low:'text-emerald-500'}[t.priority]},t.priority),acts('tasks',t));
+ const list=(a,f)=>a.length?h('ul',null,a.map(f)):h(Empty);
+ const stat=(l,v)=>h(Card,{key:l},h('p',{className:'text-xs opacity-70'},l),h('p',{className:'text-2xl font-extrabold'},v));
+ const stats=a=>h('div',{className:'grid grid-cols-2 lg:grid-cols-4 gap-4'},a.map(([l,v])=>stat(l,v)));
+ const form=k=>h(Card,{title:(edit?'Edit ':'Add ')+{tasks:'task',notes:'note',goals:'goal',exams:'exam'}[k]},h(Editor,{kind:k,edit,onSave:save(k),onCancel:()=>setEdit(null)}));
+ const exam=(x,full)=>{const n=Math.round((new Date(x.date)-new Date(iso()))/864e5),tp=x.topics.split(',').map(s=>s.trim()).filter(Boolean),dn=x.done||[],p=tp.length?tp.filter(t=>dn.includes(t)).length/tp.length*100:0;
+  return h('li',{key:x.id,className:'py-3 border-b border-violet-400/20'},h('div',{className:'flex justify-between gap-2'},h('b',null,x.subject),h('span',{className:'font-bold text-violet-500'},n<0?'Finished':n+' days left'),full&&acts('exams',x)),h(Bar,{v:p}),h('p',{className:'text-xs'},Math.round(p)+'% of syllabus done'),full&&h('div',{className:'flex flex-wrap gap-2 mt-2'},tp.map(t=>h('button',{key:t,className:'text-xs rounded-full px-3 py-1 border border-violet-400 '+(dn.includes(t)?'bg-violet-600 text-white':''),onClick:()=>change('exams',x.id,{done:dn.includes(t)?dn.filter(y=>y!==t):[...dn,t]})},t))))};
+ const quote=['Progress beats perfection.','One focused hour changes the day.','Start before you feel ready.','Consistency compounds.','Rest is part of the plan.','Hard topics get easier with visits.','Today’s effort is tomorrow’s calm.'][new Date().getDay()];
+ const exams=[...S.exams].sort((a,b)=>a.date.localeCompare(b.date));
+ let body;
+ if(page==='Dashboard')body=[h('p',{key:'q',className:'italic opacity-80'},quote),h(React.Fragment,{key:'s'},stats([['Total study hours',hrs(sum(entries))],['Completed tasks',S.tasks.filter(t=>t.done).length],['Pending tasks',S.tasks.filter(t=>!t.done).length],['Today’s productivity',pct(todays)+'%']])),h('div',{key:'g',className:'grid lg:grid-cols-2 gap-4'},h(Card,{title:'Today’s schedule'},list(todays.filter(match),task)),h(Card,{title:'Last 7 days (hours)'},h(Chart,{data:chart(7)})),h(Card,{title:'Upcoming exams',className:'lg:col-span-2'},list(exams.filter(x=>x.date>=iso()&&match(x)),x=>exam(x))))];
+ if(page==='Planner'){const d=new Date(sel+'T00:00'),y=d.getFullYear(),m=d.getMonth(),key=n=>new Date(y,m,n).toLocaleDateString('en-CA'),mon=d.getDate()-(d.getDay()+6)%7;
+  const shown=S.tasks.filter(t=>match(t)&&(view==='Daily'?t.date===sel:view==='Weekly'?t.date>=key(mon)&&t.date<=key(mon+6):t.date.slice(0,7)===sel.slice(0,7))).sort((a,b)=>(a.subject+a.date+a.time).localeCompare(b.subject+b.date+b.time));
+  body=[h(Smart,{key:'sm',S,setS,setToast}),h(React.Fragment,{key:'f'},form('tasks')),h(Card,{key:'c',title:'Calendar'},h('div',{className:'flex flex-wrap gap-2 mb-3'},['Daily','Weekly','Monthly'].map(v=>h('button',{key:v,className:v===view?'btn':'px-3',onClick:()=>setView(v)},v)),h('input',{type:'date',value:sel,style:{width:'auto'},onChange:e=>e.target.value&&setSel(e.target.value)})),
+  view==='Monthly'&&h('div',{className:'grid grid-cols-7 gap-1 text-center text-sm mb-3'},Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>h('button',{key:i,className:'rounded-lg py-2 '+(S.tasks.some(t=>t.date===key(i+1))?'bg-violet-500/30 font-bold':''),onClick:()=>{setSel(key(i+1));setView('Daily')}},i+1))),
+  h('p',{className:'text-xs'},pct(shown)+'% complete, grouped by subject'),h(Bar,{v:pct(shown)}),list(shown,task))];}
+ if(page==='Timer')body=h(Card,{className:'text-center max-w-md mx-auto w-full'},h('div',{className:'flex justify-center gap-2 flex-wrap'},Object.keys(MODES).map(m=>h('button',{key:m,className:m===mode?'btn':'px-3',onClick:()=>pick(m)},m))),h('svg',{viewBox:'0 0 120 120',className:'w-64 mx-auto my-4'},[1,0].map(i=>h('circle',{key:i,cx:60,cy:60,r:52,fill:'none',stroke:i?'#a78bfa33':'#7c3aed',strokeWidth:8,pathLength:100,strokeDasharray:100,strokeDashoffset:i?0:100-left/total*100,transform:'rotate(-90 60 60)',style:{transition:'stroke-dashoffset .5s linear'}})),h('text',{x:60,y:68,textAnchor:'middle',fill:'currentColor',fontSize:22,fontWeight:800},Math.floor(left/60)+':'+String(left%60).padStart(2,'0'))),h('input',{value:sub,'aria-label':'Subject',onChange:e=>setSub(e.target.value)}),h('div',{className:'flex justify-center gap-3 my-3'},h('button',{className:'btn',onClick:()=>setEnd(end?0:Date.now()+left*1000)},end?'Pause':'Start'),h('button',{onClick:()=>pick(mode)},'Reset')),h('button',{className:'btn mb-3',onClick:()=>up({zen:true})},'Enter focus mode'),S.zen&&h('div',{className:'fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 bg-black text-violet-200'},h('p',null,mode+' · '+sub),h('div',{className:'text-8xl font-extrabold'},Math.floor(left/60)+':'+String(left%60).padStart(2,'0')),h('button',{className:'btn',onClick:()=>setEnd(end?0:Date.now()+left*1000)},end?'Pause':'Start'),h('button',{onClick:()=>up({zen:false})},'Exit focus mode')),h('p',null,'Total focus time: '+hrs(sum(S.logs))));
+ if(page==='Progress'){const by={};entries.forEach(e=>by[e.subject]=(by[e.subject]||0)+e.mins);
+  body=[h(React.Fragment,{key:'s'},stats([['Today',hrs(sum(since(1)))],['Last 7 days',hrs(sum(since(7)))],['Last 30 days',hrs(sum(since(30)))],['Study streak',streak+' days'],['Completion',pct(S.tasks)+'%'],['Focus sessions',S.logs.length]])),h(Card,{key:'m',title:'Last 30 days (hours)'},h('div',{className:'overflow-x-auto'},h('div',{style:{minWidth:700}},h(Chart,{data:chart(30)})))),h(Card,{key:'b',title:'Hours by subject'},h(Chart,{data:Object.entries(by)}))];}
+ if(page==='Notes')body=[h(React.Fragment,{key:'f'},form('notes')),h('div',{key:'l',className:'grid sm:grid-cols-2 gap-4'},S.notes.filter(match).sort((a,b)=>a.subject.localeCompare(b.subject)).map(n=>h(Card,{key:n.id},h('div',{className:'flex justify-between gap-2'},h('b',null,(n.important==='Important'?'★ ':'')+n.title),acts('notes',n)),h('p',{className:'text-xs text-violet-500'},n.subject+(n.tags?' · '+n.tags:'')),h('p',{className:'whitespace-pre-wrap mt-2'},n.body))),!S.notes.filter(match).length&&h(Empty,{key:'e'}))];
+ if(page==='Goals')body=[h(React.Fragment,{key:'f'},form('goals')),h(Card,{key:'l',title:'Your goals'},list(S.goals.filter(match),g=>{const v=sum(since(g.period==='Daily'?1:7))/60,p=v/g.hours*100;return h('li',{key:g.id,className:'py-3'},h('div',{className:'flex justify-between gap-2'},h('b',null,g.title),h('span',{className:p>=100?'pop':''},p>=100?'🎉 Achieved!':`${v.toFixed(1)} / ${g.hours} h`),acts('goals',g)),h(Bar,{v:p}),h('p',{className:'text-xs opacity-70'},g.period==='Daily'?'Today':'Last 7 days'))}))];
+ if(page==='Exams')body=[h(React.Fragment,{key:'f'},form('exams')),h(Card,{key:'l',title:'Countdown'},list(exams.filter(match),x=>exam(x,true)))];
+ if(page==='Questions')body=h(QBank,{S,up,q,setToast});
+ if(page==='Garden')body=h(Garden,{S,streak,xp:S.tasks.filter(t=>t.done).length*20+S.logs.length*50+(S.qdone||[]).length*5});
+ if(page==='AI Assistant')body=h(AI,{S,up});
+ if(page==='Profile')body=[h(React.Fragment,{key:'s'},stats([['Study hours',hrs(sum(entries))],['Tasks done',S.tasks.filter(t=>t.done).length],['Notes',S.notes.length],['Streak',streak+' days']])),h(Card,{key:'p',title:'Settings'},h('div',{className:'grid gap-3 max-w-sm'},h('label',null,'Your name',h('input',{value:S.name,onChange:e=>up({name:e.target.value})})),h('label',null,'Focus length (minutes)',h('input',{type:'number',min:1,value:S.focus,onChange:e=>{up({focus:e.target.value});if(mode==='Focus'){setEnd(0);setLeft((+e.target.value||25)*60)}}})),h('button',{className:'btn',onClick:()=>up({dark:!S.dark})},S.dark?'Use light mode':'Use dark mode'),h('button',{onClick:()=>up({in:false,zen:false})},'Log out'),h('button',{className:'btn',onClick:()=>up({notify:!S.notify})},'In-app reminders: '+(S.notify?'on':'off'))))];
+ const nav=cls=>h('nav',{className:cls},NAV.map(([n,i])=>h('button',{key:n,onClick:()=>{setPage(n);setEdit(null)},className:'flex items-center gap-2 rounded-xl px-3 py-2 shrink-0 '+(page===n?'btn':'')},h(Icon,{n:i}),n)));
+ if(!S.in)return h(Landing,{S,up});
+ return h('div',{className:'app md:flex '+(S.dark?'dk':'')},
+  h('aside',{className:'hidden md:block w-52 p-4'},h('h1',{className:'text-xl font-extrabold mb-6'},'STUDYFLOW'),nav('flex flex-col gap-1')),
+  h('main',{className:'flex-1 min-w-0 p-4 pb-24 space-y-4'},h('header',{className:'flex flex-wrap gap-3 items-center'},h('div',{className:'flex-1'},h('h2',{className:'text-2xl font-extrabold'},page==='Dashboard'?`Welcome, ${S.name} 👋`:page),h('p',{className:'text-xs opacity-60'},new Date().toDateString())),h('input',{placeholder:'Search tasks, notes, exams',value:q,style:{maxWidth:240},onChange:e=>setQ(e.target.value)}),h('button',{'aria-label':'Toggle theme',onClick:()=>up({dark:!S.dark})},h(Icon,{n:S.dark?'Sun':'Moon'}))),h('div',{key:page,className:'page space-y-4'},body)),
+  nav('md:hidden fixed inset-x-0 bottom-0 flex overflow-x-auto p-2 text-xs glass'),
+  toast&&h('div',{role:'status',className:'btn fixed right-4 bottom-20 z-20 page'},toast));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
